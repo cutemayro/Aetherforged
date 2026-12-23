@@ -29,7 +29,7 @@ jobs:
       - name: Set up Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.11.1'
+          gradle-version: '9.2.1'
 
       - name: Build JAR
         working-directory: mod-files
@@ -38,7 +38,7 @@ jobs:
       - name: Upload playable JAR artifact
         uses: actions/upload-artifact@v4
         with:
-          name: wayfinders-lantern-jar
+          name: atherforged
           path: |
             mod-files/build/libs/*.jar
             !mod-files/build/libs/*-sources.jar
