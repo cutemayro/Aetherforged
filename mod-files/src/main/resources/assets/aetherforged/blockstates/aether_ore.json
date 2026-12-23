@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "aetherforged:block/aether_ore"
+    }
+  }
+}

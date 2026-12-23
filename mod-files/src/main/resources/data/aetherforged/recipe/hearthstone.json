@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "aetherforged:aether_shard",
+    "E": "minecraft:ender_pearl",
+    "S": "minecraft:deepslate"
+  },
+  "pattern": [
+    " A ",
+    "AEA",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aetherforged:hearthstone"
+  }
+}

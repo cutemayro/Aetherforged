@@ -1,0 +1,22 @@
+{
+  "item.aetherforged.aether_shard": "Aether Shard",
+  "item.aetherforged.aether_piece": "Piece of Aether",
+  "item.aetherforged.wayfinder_lantern": "Wayfinder's Lantern",
+  "item.aetherforged.hearthstone": "Hearthstone",
+  "block.aetherforged.aether_ore": "Aether Ore",
+  "block.aetherforged.aether_block": "Block of Aether",
+  "message.aetherforged.bound": "\u2726 Waypoint attuned to %s, %s, %s",
+  "message.aetherforged.unbound": "Sneak + Right-Click to attune a waypoint",
+  "message.aetherforged.other_dimension": "\u2726 Waypoint is in another dimension",
+  "message.aetherforged.distance": "\u2726 Waypoint: %sm %s",
+  "message.aetherforged.hearthstone_used": "\u2726 Returned safely to your spawn point",
+  "tooltip.aetherforged.lantern.bound": "Attuned: %s, %s, %s",
+  "tooltip.aetherforged.lantern.unbound": "Not yet attuned",
+  "tooltip.aetherforged.lantern.bind_hint": "Sneak + Right-Click: Bind waypoint",
+  "tooltip.aetherforged.lantern.guide_hint": "Right-Click: Spirit trail & compass",
+  "tooltip.aetherforged.hearthstone.desc": "Recalls you to your bed or world spawn",
+  "tooltip.aetherforged.hearthstone.cooldown": "Cooldown: 10 seconds",
+  "message.aetherforged.hearthstone_channeling": "\u2726 Recalling... %ss",
+  "message.aetherforged.hearthstone_canceled": "\u2726 Recall canceled",
+  "tooltip.aetherforged.hearthstone.hold_hint": "Hold Right-Click (2.5s) to channel recall"
+}

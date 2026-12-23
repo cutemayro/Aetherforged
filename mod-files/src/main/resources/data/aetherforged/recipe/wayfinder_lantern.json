@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "L": "minecraft:soul_lantern",
+    "A": "aetherforged:aether_shard"
+  },
+  "pattern": [
+    " G ",
+    "GLG",
+    " A "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aetherforged:wayfinder_lantern"
+  }
+}

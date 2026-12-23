@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "wayfinder",
+  "id": "aetherforged",
   "version": "${version}",
-  "name": "Wayfinder's Lantern",
-  "description": "Atmospheric exploration and survival quality-of-life mod adding the Aether Shard, Wayfinder's Lantern (personal waypoints & spirit trails), and the Hearthstone (respawn recall).",
+  "name": "Aetherforged",
+  "description": "Forge portable Aether relics from deep Overworld ore—featuring Aether Ore, Piece of Aether, Aether Shard, Block of Aether, the Wayfinder's Lantern, and the Hearthstone.",
   "authors": [
-    "Wayfinder Dev"
+    "cutemayro"
   ],
   "contact": {},
   "license": "MIT",
-  "icon": "assets/wayfinder/icon.png",
+  "icon": "assets/aetherforged/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.wayfinder.WayfinderMod"
+      "dev.aetherforged.AetherforgedMod"
     ]
   },
   "depends": {

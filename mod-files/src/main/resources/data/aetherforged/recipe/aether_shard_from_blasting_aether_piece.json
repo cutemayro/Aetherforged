@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "aetherforged:aether_piece",
+  "result": {
+    "id": "aetherforged:aether_shard"
+  }
+}

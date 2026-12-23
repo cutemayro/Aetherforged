@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "aetherforged:aether_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "aetherforged:aether_shard"
+  }
+}

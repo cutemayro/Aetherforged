@@ -1,19 +1,19 @@
 """
-generate_textures.py — Wayfinder's Lantern Universal PNG Texture Restorer
-=========================================================================
+generate_textures.py — Aetherforged Universal PNG Texture Restorer
+=================================================================
 
 PURPOSE
 -------
-Writes all binary PNG assets required by the Wayfinder's Lantern Minecraft
-1.21.4 (Fabric) mod directly into `src/main/resources/assets/wayfinder/`:
+Writes all binary PNG assets required by the Aetherforged Minecraft
+1.21.4 (Fabric) mod directly into `src/main/resources/assets/aetherforged/`:
   1. All built-in base64 entries in `TEXTURES` below (original mod icon & items).
   2. Any `.b64` or `.txt` file placed anywhere under `scripts/textures_b64/`,
      automatically decoded to a `.png` at the matching relative path under
-     `src/main/resources/assets/wayfinder/`.
+     `src/main/resources/assets/aetherforged/`.
 
 Example auto-loaded texture:
   scripts/textures_b64/textures/block/aether_ore.b64
-  -> src/main/resources/assets/wayfinder/textures/block/aether_ore.png
+  -> src/main/resources/assets/aetherforged/textures/block/aether_ore.png
 
 REQUIREMENTS
 ------------
@@ -36,7 +36,7 @@ import base64
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
-ASSETS_DIR = SCRIPTS_DIR.parent / "src/main/resources/assets/wayfinder"
+ASSETS_DIR = SCRIPTS_DIR.parent / "src/main/resources/assets/aetherforged"
 B64_DIR = SCRIPTS_DIR / "textures_b64"
 
 # Built-in base64-encoded PNG assets (relative to ASSETS_DIR)
