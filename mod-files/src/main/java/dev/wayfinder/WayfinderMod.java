@@ -1,5 +1,6 @@
 package dev.wayfinder;
 
+import dev.wayfinder.registry.ModBlocks;
 import dev.wayfinder.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
@@ -12,6 +13,7 @@ public class WayfinderMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.initialize();
+        ModBlocks.registerModBlocks();
         LOGGER.info("Wayfinder's Lantern initialized! Happy exploring.");
     }
 }

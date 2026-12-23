@@ -2,6 +2,7 @@
   "item.wayfinder.aether_shard": "Aether Shard",
   "item.wayfinder.wayfinder_lantern": "Wayfinder's Lantern",
   "item.wayfinder.hearthstone": "Hearthstone",
+  "block.wayfinder.aether_ore": "Aether Ore",
   "message.wayfinder.bound": "\u2726 Waypoint attuned to %s, %s, %s",
   "message.wayfinder.unbound": "Sneak + Right-Click to attune a waypoint",
   "message.wayfinder.other_dimension": "\u2726 Waypoint is in another dimension",
