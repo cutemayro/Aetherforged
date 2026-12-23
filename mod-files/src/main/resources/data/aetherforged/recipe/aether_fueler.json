@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "ISI",
+    "DRD"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "I": "minecraft:iron_ingot",
+    "S": "aetherforged:aether_shard",
+    "D": "minecraft:cobbled_deepslate",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "aetherforged:aether_fueler",
+    "count": 1
+  }
+}

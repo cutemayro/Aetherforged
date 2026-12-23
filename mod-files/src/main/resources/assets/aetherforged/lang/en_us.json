@@ -5,6 +5,8 @@
   "item.aetherforged.hearthstone": "Hearthstone",
   "block.aetherforged.aether_ore": "Aether Ore",
   "block.aetherforged.aether_block": "Block of Aether",
+  "block.aetherforged.aether_fueler": "Aether Fueler",
+  "container.aetherforged.aether_fueler": "Aether Fueler",
   "message.aetherforged.bound": "\u2726 Waypoint attuned to %s, %s, %s",
   "message.aetherforged.unbound": "Sneak + Right-Click to attune a waypoint",
   "message.aetherforged.other_dimension": "\u2726 Waypoint is in another dimension",

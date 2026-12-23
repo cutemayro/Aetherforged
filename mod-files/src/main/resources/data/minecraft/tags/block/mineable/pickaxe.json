@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "aetherforged:aether_ore",
-    "aetherforged:aether_block"
+    "aetherforged:aether_block",
+    "aetherforged:aether_fueler"
   ]
 }

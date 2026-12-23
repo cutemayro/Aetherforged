@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "aetherforged:block/aether_fueler_top",
+    "front": "aetherforged:block/aether_fueler_front_on",
+    "side": "aetherforged:block/aether_fueler_side"
+  }
+}

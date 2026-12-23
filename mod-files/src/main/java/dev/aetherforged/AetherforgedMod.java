@@ -1,10 +1,19 @@
 package dev.aetherforged;
 
+import dev.aetherforged.client.AetherFuelerScreen;
+import dev.aetherforged.registry.ModBlockEntities;
 import dev.aetherforged.registry.ModBlocks;
 import dev.aetherforged.registry.ModItems;
+import dev.aetherforged.registry.ModMenus;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,8 +26,11 @@ public class AetherforgedMod {
     public AetherforgedMod(IEventBus modEventBus) {
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        ModMenus.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(this::registerCapabilities);
 
         LOGGER.info("Aetherforged (NeoForge) initialized! Ready for magic and tech.");
     }
@@ -31,9 +43,32 @@ public class AetherforgedMod {
             event.accept(ModBlocks.AETHER_ORE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModBlocks.AETHER_BLOCK);
+        } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(ModBlocks.AETHER_FUELER);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.WAYFINDER_LANTERN);
             event.accept(ModItems.HEARTHSTONE);
+        }
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.AETHER_FUELER.get(),
+                (be, side) -> be.getEnergyStorage()
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.AETHER_FUELER.get(),
+                (be, side) -> be.getItemHandler()
+        );
+    }
+
+    @EventBusSubscriber(modid = MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static class ClientModEvents {
+        @SubscribeEvent
+        public static void registerScreens(RegisterMenuScreensEvent event) {
+            event.register(ModMenus.AETHER_FUELER.get(), AetherFuelerScreen::new);
         }
     }
 }
