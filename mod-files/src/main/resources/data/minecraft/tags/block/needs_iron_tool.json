@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "wayfinder:aether_ore"
+    "wayfinder:aether_ore",
+    "wayfinder:aether_block"
   ]
 }
