@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:amethyst_shard",
+    "minecraft:glowstone_dust",
+    "minecraft:blaze_powder"
+  ],
+  "result": {
+    "id": "wayfinder:aether_shard",
+    "count": 2
+  }
+}

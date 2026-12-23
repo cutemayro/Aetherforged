@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    "AEA",
+    " S "
+  ],
+  "key": {
+    "A": "wayfinder:aether_shard",
+    "E": "minecraft:ender_pearl",
+    "S": "minecraft:deepslate"
+  },
+  "result": {
+    "id": "wayfinder:hearthstone",
+    "count": 1
+  }
+}

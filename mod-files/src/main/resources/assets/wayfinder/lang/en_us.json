@@ -1,0 +1,19 @@
+{
+  "item.wayfinder.aether_shard": "Aether Shard",
+  "item.wayfinder.wayfinder_lantern": "Wayfinder's Lantern",
+  "item.wayfinder.hearthstone": "Hearthstone",
+  "message.wayfinder.bound": "\u2726 Waypoint attuned to %s, %s, %s",
+  "message.wayfinder.unbound": "Sneak + Right-Click to attune a waypoint",
+  "message.wayfinder.other_dimension": "\u2726 Waypoint is in another dimension",
+  "message.wayfinder.distance": "\u2726 Waypoint: %sm %s",
+  "message.wayfinder.hearthstone_used": "\u2726 Returned safely to your spawn point",
+  "tooltip.wayfinder.lantern.bound": "Attuned: %s, %s, %s",
+  "tooltip.wayfinder.lantern.unbound": "Not yet attuned",
+  "tooltip.wayfinder.lantern.bind_hint": "Sneak + Right-Click: Bind waypoint",
+  "tooltip.wayfinder.lantern.guide_hint": "Right-Click: Spirit trail & compass",
+  "tooltip.wayfinder.hearthstone.desc": "Recalls you to your bed or world spawn",
+  "tooltip.wayfinder.hearthstone.cooldown": "Cooldown: 10 seconds",
+  "message.wayfinder.hearthstone_channeling": "\u2726 Recalling... %ss",
+  "message.wayfinder.hearthstone_canceled": "\u2726 Recall canceled",
+  "tooltip.wayfinder.hearthstone.hold_hint": "Hold Right-Click (2.5s) to channel recall"
+}
