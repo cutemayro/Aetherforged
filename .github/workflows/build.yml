@@ -1,0 +1,45 @@
+name: Build Mod JAR
+
+on:
+  workflow_dispatch: # Manual button only — never runs on commits
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate mod textures
+        working-directory: mod-files
+        run: python3 scripts/generate_textures.py
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build JAR
+        working-directory: mod-files
+        run: gradle build --no-daemon
+
+      - name: Upload playable JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayfinders-lantern-jar
+          path: |
+            mod-files/build/libs/*.jar
+            !mod-files/build/libs/*-sources.jar
+          retention-days: 30
