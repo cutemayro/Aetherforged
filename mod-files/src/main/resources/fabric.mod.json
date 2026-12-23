@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "aetherforged",
   "version": "${version}",
-  "name": "Aetherforged",
-  "description": "Forge portable Aether relics from deep Overworld ore—featuring Aether Ore, Piece of Aether, Aether Shard, Block of Aether, the Wayfinder's Lantern, and the Hearthstone.",
+  "name": "Fabricated Aetherforged",
+  "description": "Legacy Fabric 1.21.4 edition of Aetherforged. Adds Aether Ore, Piece of Aether, Aether Shard, Block of Aether, Wayfinder's Lantern (personal waypoints & spirit trails), and the Hearthstone (respawn recall).",
   "authors": [
     "cutemayro"
   ],
