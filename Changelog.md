@@ -2,6 +2,20 @@
 
 All notable changes to **Wayfinder's Lantern** are documented here.
 
+## [1.2.0] - 2026-12-23
+### Added
+- **Aether Ore (`wayfinder:aether_ore`):** Deepslate-only ore generating naturally in the Overworld (`#minecraft:deepslate_ore_replaceables`, vein size `4`, `6` attempts/chunk, trapezoid height peaking deep in deepslate) with subtle glow (`luminance: 4`), XP drops (`2–5`), Fortune/Silk Touch support, and pickaxe + iron-tool mining tags.
+- **Piece of Aether (`wayfinder:aether_piece`):** Cloudy cyan/amethyst item dropped randomly (`1–2` per ore) from **Aether Ore**. Smelt in a **Furnace** (`200` ticks) or **Blast Furnace** (`100` ticks) to obtain an **Aether Shard** (`0.7` XP).
+- **Block of Aether (`wayfinder:aether_block`):** Luminous storage block (`luminance: 7`, amethyst-block sounds) with a smooth diagonal shard-color gradient texture and reversible crafting (`9× Aether Shard` ↔ `1× Block of Aether`).
+- Custom 16×16 pixel-art textures for **Aether Ore**, **Piece of Aether**, and **Block of Aether**, plus universal `.b64`/`.txt` auto-loading in `scripts/generate_textures.py`.
+
+### Changed
+- **Aether Shard** is now obtained by smelting **Piece of Aether** instead of crafting.
+- Switched GitHub Actions build workflow (`.github/workflows/build.yml`) to manual-only `workflow_dispatch` (excludes `*-sources.jar`).
+
+### Removed
+- Removed the old shapeless `aether_shard` crafting recipe (`data/wayfinder/recipe/aether_shard.json`).
+
 ## [1.1.0] - 2026-12-23
 ### Changed
 - **Hearthstone** cooldown reduced from **3 minutes** to **10 seconds**.
