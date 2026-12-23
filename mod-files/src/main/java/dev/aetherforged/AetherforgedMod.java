@@ -2,31 +2,38 @@ package dev.aetherforged;
 
 import dev.aetherforged.registry.ModBlocks;
 import dev.aetherforged.registry.ModItems;
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.util.Identifier;
-import net.minecraft.world.gen.GenerationStep;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class AetherforgedMod implements ModInitializer {
+@Mod(AetherforgedMod.MOD_ID)
+public class AetherforgedMod {
     public static final String MOD_ID = "aetherforged";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    @Override
-    public void onInitialize() {
-        ModItems.initialize();
-        ModBlocks.registerModBlocks();
+    public AetherforgedMod(IEventBus modEventBus) {
+        ModBlocks.register(modEventBus);
+        ModItems.register(modEventBus);
 
-        BiomeModifications.addFeature(
-                BiomeSelectors.foundInOverworld(),
-                GenerationStep.Feature.UNDERGROUND_ORES,
-                RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(MOD_ID, "aether_ore"))
-        );
+        modEventBus.addListener(this::addCreative);
 
-        LOGGER.info("Aetherforged initialized! Happy exploring.");
+        LOGGER.info("Aetherforged (NeoForge) initialized! Ready for magic and tech.");
+    }
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.AETHER_PIECE);
+            event.accept(ModItems.AETHER_SHARD);
+        } else if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ModBlocks.AETHER_ORE);
+        } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(ModBlocks.AETHER_BLOCK);
+        } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.WAYFINDER_LANTERN);
+            event.accept(ModItems.HEARTHSTONE);
+        }
     }
 }
