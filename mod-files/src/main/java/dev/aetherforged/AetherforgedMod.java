@@ -70,12 +70,12 @@ public class AetherforgedMod {
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.AETHER_CABLE.get(),
-                (be, side) -> be.getEnergyStorage()
+                (be, side) -> be.getEnergyStorage(side)
         );
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.AETHER_CUBE.get(),
-                (be, side) -> be.getEnergyStorage()
+                (be, side) -> be.getEnergyStorage(side)
         );
     }
 

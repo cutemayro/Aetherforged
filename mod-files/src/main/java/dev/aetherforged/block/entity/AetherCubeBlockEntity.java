@@ -22,10 +22,14 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.Nullable;
 
 public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
+    private static final int INPUT_LOCK_TICKS = 10;
+
     private final int tier;
     private final int capacity;
     private final int maxTransfer;
     private final EnergyStorage energyStorage;
+    private final int[] inputCooldown = new int[6];
+    private final IEnergyStorage[] sidedWrappers = new IEnergyStorage[6];
 
     // Split 32-bit ints into low/high 16-bit halves so ContainerData never overflows on 100k–500k FE
     private final ContainerData data = new ContainerData() {
@@ -63,26 +67,37 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
             this.maxTransfer = 1_000;
         }
         this.energyStorage = new EnergyStorage(this.capacity, this.maxTransfer, this.maxTransfer);
+        for (Direction dir : Direction.values()) {
+            this.sidedWrappers[dir.ordinal()] = new SidedEnergyWrapper(dir);
+        }
     }
 
     public int getTier() {
         return tier;
     }
 
-    public IEnergyStorage getEnergyStorage() {
-        return energyStorage;
+    public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        return side != null ? sidedWrappers[side.ordinal()] : energyStorage;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AetherCubeBlockEntity be) {
+        for (int i = 0; i < 6; i++) {
+            if (be.inputCooldown[i] > 0) {
+                be.inputCooldown[i]--;
+            }
+        }
         if (be.energyStorage.getEnergyStored() <= 0) {
             return;
         }
         boolean changed = false;
         for (Direction dir : Direction.values()) {
+            // Never push energy right back into a face that is actively feeding us (prevents cable ping-pong!)
+            if (be.inputCooldown[dir.ordinal()] > 0) {
+                continue;
+            }
             if (be.energyStorage.getEnergyStored() <= 0) break;
             BlockPos targetPos = pos.relative(dir);
             BlockEntity neighborBe = level.getBlockEntity(targetPos);
-            // Don't ping-pong power into another storage cube of equal/higher tier
             if (neighborBe instanceof AetherCubeBlockEntity other && other.getTier() >= be.tier
                     && other.energyStorage.getEnergyStored() >= be.energyStorage.getEnergyStored()) {
                 continue;
@@ -99,6 +114,53 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (changed) {
             be.setChanged();
+        }
+    }
+
+    private class SidedEnergyWrapper implements IEnergyStorage {
+        private final Direction side;
+
+        private SidedEnergyWrapper(Direction side) {
+            this.side = side;
+        }
+
+        @Override
+        public int receiveEnergy(int toReceive, boolean simulate) {
+            int accepted = energyStorage.receiveEnergy(toReceive, simulate);
+            if (!simulate && accepted > 0) {
+                inputCooldown[side.ordinal()] = INPUT_LOCK_TICKS;
+                setChanged();
+            }
+            return accepted;
+        }
+
+        @Override
+        public int extractEnergy(int toExtract, boolean simulate) {
+            int extracted = energyStorage.extractEnergy(toExtract, simulate);
+            if (!simulate && extracted > 0) {
+                setChanged();
+            }
+            return extracted;
+        }
+
+        @Override
+        public int getEnergyStored() {
+            return energyStorage.getEnergyStored();
+        }
+
+        @Override
+        public int getMaxEnergyStored() {
+            return energyStorage.getMaxEnergyStored();
+        }
+
+        @Override
+        public boolean canExtract() {
+            return energyStorage.canExtract();
+        }
+
+        @Override
+        public boolean canReceive() {
+            return energyStorage.canReceive();
         }
     }
 

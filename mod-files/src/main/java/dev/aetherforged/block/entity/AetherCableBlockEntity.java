@@ -11,29 +11,41 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import org.jetbrains.annotations.Nullable;
 
 public class AetherCableBlockEntity extends BlockEntity {
     public static final int TRANSFER_RATE = 5_000; // 5 kFE/t
+    private static final int INPUT_LOCK_TICKS = 4;
 
     private final EnergyStorage energyStorage = new EnergyStorage(TRANSFER_RATE, TRANSFER_RATE, TRANSFER_RATE);
+    private final int[] inputCooldown = new int[6];
+    private final IEnergyStorage[] sidedWrappers = new IEnergyStorage[6];
 
     public AetherCableBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AETHER_CABLE.get(), pos, state);
+        for (Direction dir : Direction.values()) {
+            this.sidedWrappers[dir.ordinal()] = new SidedEnergyWrapper(dir);
+        }
     }
 
-    public IEnergyStorage getEnergyStorage() {
-        return energyStorage;
+    public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        return side != null ? sidedWrappers[side.ordinal()] : energyStorage;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AetherCableBlockEntity be) {
-        int stored = be.energyStorage.getEnergyStored();
-        if (stored <= 0) {
+        for (int i = 0; i < 6; i++) {
+            if (be.inputCooldown[i] > 0) {
+                be.inputCooldown[i]--;
+            }
+        }
+        if (be.energyStorage.getEnergyStored() <= 0) {
             return;
         }
 
         boolean changed = false;
         // First pass: push to non-cable energy consumers (machines, storage cubes)
         for (Direction dir : Direction.values()) {
+            if (be.inputCooldown[dir.ordinal()] > 0) continue;
             if (be.energyStorage.getEnergyStored() <= 0) break;
             BlockPos targetPos = pos.relative(dir);
             BlockEntity neighborBe = level.getBlockEntity(targetPos);
@@ -51,8 +63,9 @@ public class AetherCableBlockEntity extends BlockEntity {
             }
         }
 
-        // Second pass: balance energy smoothly with adjacent cables
+        // Second pass: push smoothly along adjacent cables
         for (Direction dir : Direction.values()) {
+            if (be.inputCooldown[dir.ordinal()] > 0) continue;
             if (be.energyStorage.getEnergyStored() <= 0) break;
             BlockPos targetPos = pos.relative(dir);
             if (level.getBlockEntity(targetPos) instanceof AetherCableBlockEntity other) {
@@ -61,7 +74,7 @@ public class AetherCableBlockEntity extends BlockEntity {
                 if (myEnergy > otherEnergy + 1) {
                     int diff = (myEnergy - otherEnergy) / 2;
                     int toSend = Math.min(TRANSFER_RATE, diff);
-                    int accepted = other.energyStorage.receiveEnergy(toSend, false);
+                    int accepted = other.getEnergyStorage(dir.getOpposite()).receiveEnergy(toSend, false);
                     if (accepted > 0) {
                         be.energyStorage.extractEnergy(accepted, false);
                         other.setChanged();
@@ -73,6 +86,53 @@ public class AetherCableBlockEntity extends BlockEntity {
 
         if (changed) {
             be.setChanged();
+        }
+    }
+
+    private class SidedEnergyWrapper implements IEnergyStorage {
+        private final Direction side;
+
+        private SidedEnergyWrapper(Direction side) {
+            this.side = side;
+        }
+
+        @Override
+        public int receiveEnergy(int toReceive, boolean simulate) {
+            int accepted = energyStorage.receiveEnergy(toReceive, simulate);
+            if (!simulate && accepted > 0) {
+                inputCooldown[side.ordinal()] = INPUT_LOCK_TICKS;
+                setChanged();
+            }
+            return accepted;
+        }
+
+        @Override
+        public int extractEnergy(int toExtract, boolean simulate) {
+            int extracted = energyStorage.extractEnergy(toExtract, simulate);
+            if (!simulate && extracted > 0) {
+                setChanged();
+            }
+            return extracted;
+        }
+
+        @Override
+        public int getEnergyStored() {
+            return energyStorage.getEnergyStored();
+        }
+
+        @Override
+        public int getMaxEnergyStored() {
+            return energyStorage.getMaxEnergyStored();
+        }
+
+        @Override
+        public boolean canExtract() {
+            return energyStorage.canExtract();
+        }
+
+        @Override
+        public boolean canReceive() {
+            return energyStorage.canReceive();
         }
     }
 
