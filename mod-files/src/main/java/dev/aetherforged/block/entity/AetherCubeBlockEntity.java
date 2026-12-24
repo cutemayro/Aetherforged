@@ -3,6 +3,7 @@ package dev.aetherforged.block.entity;
 import dev.aetherforged.block.AetherCubeBlock;
 import dev.aetherforged.menu.AetherCubeMenu;
 import dev.aetherforged.registry.ModBlockEntities;
+import dev.aetherforged.util.SideConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -21,13 +22,20 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.Nullable;
 
-public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
+public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider, SideConfig.Configurable {
     private static final int INPUT_LOCK_TICKS = 10;
+    private static final SideConfig.SideMode[] ALLOWED_MODES = {
+            SideConfig.SideMode.NONE,
+            SideConfig.SideMode.INPUT,
+            SideConfig.SideMode.OUTPUT,
+            SideConfig.SideMode.BOTH
+    };
 
     private final int tier;
     private final int capacity;
     private final int maxTransfer;
     private final EnergyStorage energyStorage;
+    private final SideConfig sideConfig = new SideConfig(SideConfig.SideMode.BOTH);
     private final int[] inputCooldown = new int[6];
     private final IEnergyStorage[] sidedWrappers = new IEnergyStorage[6];
 
@@ -40,6 +48,7 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
                 case 1 -> (energyStorage.getEnergyStored() >>> 16) & 0xFFFF;
                 case 2 -> capacity & 0xFFFF;
                 case 3 -> (capacity >>> 16) & 0xFFFF;
+                case 4 -> sideConfig.pack();
                 default -> 0;
             };
         }
@@ -51,7 +60,7 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int getCount() {
-            return 4;
+            return 5;
         }
     };
 
@@ -76,7 +85,35 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
         return tier;
     }
 
+    @Override
+    public SideConfig getSideConfig() {
+        return sideConfig;
+    }
+
+    @Override
+    public Direction getFacing() {
+        return Direction.NORTH;
+    }
+
+    @Override
+    public SideConfig.SideMode[] getAllowedSideModes() {
+        return ALLOWED_MODES;
+    }
+
+    @Override
+    public void onSideConfigChanged(Direction worldSide) {
+        setChanged();
+        if (this.level != null) {
+            this.level.invalidateCapabilities(this.worldPosition);
+            this.level.updateNeighborsAt(this.worldPosition, this.getBlockState().getBlock());
+        }
+    }
+
+    @Nullable
     public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        if (side != null && sideConfig.getMode(side) == SideConfig.SideMode.NONE) {
+            return null;
+        }
         return side != null ? sidedWrappers[side.ordinal()] : energyStorage;
     }
 
@@ -91,8 +128,12 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
         }
         boolean changed = false;
         for (Direction dir : Direction.values()) {
-            // Never push energy right back into a face that is actively feeding us (prevents cable ping-pong!)
-            if (be.inputCooldown[dir.ordinal()] > 0) {
+            SideConfig.SideMode mode = be.sideConfig.getMode(dir);
+            if (!mode.allowsOutput()) {
+                continue;
+            }
+            // Never push energy right back into a BOTH face that is actively feeding us
+            if (mode == SideConfig.SideMode.BOTH && be.inputCooldown[dir.ordinal()] > 0) {
                 continue;
             }
             if (be.energyStorage.getEnergyStored() <= 0) break;
@@ -126,6 +167,9 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {
+            if (!sideConfig.getMode(side).allowsInput()) {
+                return 0;
+            }
             int accepted = energyStorage.receiveEnergy(toReceive, simulate);
             if (!simulate && accepted > 0) {
                 inputCooldown[side.ordinal()] = INPUT_LOCK_TICKS;
@@ -136,6 +180,9 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int extractEnergy(int toExtract, boolean simulate) {
+            if (!sideConfig.getMode(side).allowsOutput()) {
+                return 0;
+            }
             int extracted = energyStorage.extractEnergy(toExtract, simulate);
             if (!simulate && extracted > 0) {
                 setChanged();
@@ -155,12 +202,12 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public boolean canExtract() {
-            return energyStorage.canExtract();
+            return sideConfig.getMode(side).allowsOutput() && energyStorage.canExtract();
         }
 
         @Override
         public boolean canReceive() {
-            return energyStorage.canReceive();
+            return sideConfig.getMode(side).allowsInput() && energyStorage.canReceive();
         }
     }
 
@@ -168,6 +215,7 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Energy", energyStorage.serializeNBT(registries));
+        sideConfig.save(tag);
     }
 
     @Override
@@ -176,6 +224,7 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider {
         if (tag.contains("Energy")) {
             energyStorage.deserializeNBT(registries, tag.get("Energy"));
         }
+        sideConfig.load(tag);
     }
 
     @Override

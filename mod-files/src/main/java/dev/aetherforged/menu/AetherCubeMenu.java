@@ -2,6 +2,9 @@ package dev.aetherforged.menu;
 
 import dev.aetherforged.block.entity.AetherCubeBlockEntity;
 import dev.aetherforged.registry.ModMenus;
+import dev.aetherforged.util.SideConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -21,18 +24,30 @@ public class AetherCubeMenu extends AbstractContainerMenu {
     public AetherCubeMenu(int containerId, Inventory inv, FriendlyByteBuf extraData) {
         this(containerId, inv,
                 (AetherCubeBlockEntity) inv.player.level().getBlockEntity(extraData.readBlockPos()),
-                new SimpleContainerData(4),
+                new SimpleContainerData(5),
                 extraData.readInt());
     }
 
     public AetherCubeMenu(int containerId, Inventory inv, AetherCubeBlockEntity entity, ContainerData data, int tier) {
         super(ModMenus.AETHER_CUBE.get(), containerId);
-        checkContainerDataCount(data, 4);
+        checkContainerDataCount(data, 5);
         this.blockEntity = entity;
         this.level = inv.player.level();
         this.data = data;
         this.tier = tier;
         addDataSlots(data);
+    }
+
+    public BlockPos getBlockPos() {
+        return blockEntity.getBlockPos();
+    }
+
+    public Direction getFacing() {
+        return blockEntity.getFacing();
+    }
+
+    public SideConfig.SideMode getSideMode(Direction side) {
+        return SideConfig.unpackMode(data.get(4), side);
     }
 
     public int getTier() {

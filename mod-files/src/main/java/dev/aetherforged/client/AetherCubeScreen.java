@@ -12,6 +12,8 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
     private static final int BAR_W = 148;
     private static final int BAR_H = 18;
 
+    private final SideConfigOverlay sideConfigOverlay = new SideConfigOverlay();
+
     public AetherCubeScreen(AetherCubeMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
         this.imageWidth = 176;
@@ -67,6 +69,11 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
                 }
             }
         }
+
+        sideConfigOverlay.render(
+                gui, this.font, this.leftPos, this.topPos, this.imageWidth,
+                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY
+        );
     }
 
     @Override
@@ -87,8 +94,22 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
     }
 
     @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (sideConfigOverlay.mouseClicked(
+                mouseX, mouseY, button,
+                this.leftPos, this.topPos, this.imageWidth, this.menu.getBlockPos())) {
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
     public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
         super.render(gui, mouseX, mouseY, partialTick);
-        this.renderTooltip(gui, mouseX, mouseY);
+        if (!sideConfigOverlay.renderTooltip(
+                gui, this.font, this.leftPos, this.topPos, this.imageWidth,
+                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY)) {
+            this.renderTooltip(gui, mouseX, mouseY);
+        }
     }
 }

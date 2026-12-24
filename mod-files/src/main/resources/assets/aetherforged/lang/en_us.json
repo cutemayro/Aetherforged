@@ -29,5 +29,7 @@
   "message.aetherforged.hearthstone_canceled": "\u2726 Recall canceled",
   "tooltip.aetherforged.hearthstone.hold_hint": "Hold Right-Click (2.5s) to channel recall",
   "tooltip.aetherforged.wrench.toggle_hint": "Right-Click cable: Toggle side connection",
-  "tooltip.aetherforged.wrench.dismantle_hint": "Sneak + Right-Click: Dismantle Aether machines & cables"
+  "tooltip.aetherforged.wrench.dismantle_hint": "Sneak + Right-Click: Dismantle Aether machines & cables",
+  "tooltip.aetherforged.side_config.button": "Side Configuration",
+  "tooltip.aetherforged.side_config.hint": "Click: cycle | Shift-Click: reverse"
 }

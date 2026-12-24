@@ -2,6 +2,7 @@ package dev.aetherforged;
 
 import dev.aetherforged.client.AetherCubeScreen;
 import dev.aetherforged.client.AetherFuelerScreen;
+import dev.aetherforged.network.CycleSideConfigPayload;
 import dev.aetherforged.registry.ModBlockEntities;
 import dev.aetherforged.registry.ModBlocks;
 import dev.aetherforged.registry.ModItems;
@@ -16,6 +17,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,6 +35,7 @@ public class AetherforgedMod {
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(this::registerPayloads);
 
         LOGGER.info("Aetherforged (NeoForge 1.21.1) initialized! Ready for magic and tech.");
     }
@@ -57,11 +61,20 @@ public class AetherforgedMod {
         }
     }
 
+    private void registerPayloads(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToServer(
+                CycleSideConfigPayload.TYPE,
+                CycleSideConfigPayload.STREAM_CODEC,
+                CycleSideConfigPayload::handle
+        );
+    }
+
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.AETHER_FUELER.get(),
-                (be, side) -> be.getEnergyStorage()
+                (be, side) -> be.getEnergyStorage(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
