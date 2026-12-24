@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IAI",
+    "ARA",
+    "IAI"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "A": { "item": "aetherforged:aether_block" },
+    "R": { "item": "minecraft:redstone_block" }
+  },
+  "result": {
+    "id": "aetherforged:aether_cube_tier_1",
+    "count": 1
+  }
+}

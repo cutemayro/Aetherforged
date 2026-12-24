@@ -1,6 +1,8 @@
 package dev.aetherforged.registry;
 
 import dev.aetherforged.AetherforgedMod;
+import dev.aetherforged.block.entity.AetherCableBlockEntity;
+import dev.aetherforged.block.entity.AetherCubeBlockEntity;
 import dev.aetherforged.block.entity.AetherFuelerBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -16,6 +18,23 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register(
                     "aether_fueler",
                     () -> BlockEntityType.Builder.of(AetherFuelerBlockEntity::new, ModBlocks.AETHER_FUELER.get()).build(null)
+            );
+
+    public static final Supplier<BlockEntityType<AetherCableBlockEntity>> AETHER_CABLE =
+            BLOCK_ENTITIES.register(
+                    "aether_cable",
+                    () -> BlockEntityType.Builder.of(AetherCableBlockEntity::new, ModBlocks.AETHER_CABLE.get()).build(null)
+            );
+
+    public static final Supplier<BlockEntityType<AetherCubeBlockEntity>> AETHER_CUBE =
+            BLOCK_ENTITIES.register(
+                    "aether_cube",
+                    () -> BlockEntityType.Builder.of(
+                            AetherCubeBlockEntity::new,
+                            ModBlocks.AETHER_CUBE_TIER_1.get(),
+                            ModBlocks.AETHER_CUBE_TIER_2.get(),
+                            ModBlocks.AETHER_CUBE_TIER_3.get()
+                    ).build(null)
             );
 
     private ModBlockEntities() {

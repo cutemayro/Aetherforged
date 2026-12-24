@@ -1,6 +1,8 @@
 package dev.aetherforged.registry;
 
 import dev.aetherforged.AetherforgedMod;
+import dev.aetherforged.block.AetherCableBlock;
+import dev.aetherforged.block.AetherCubeBlock;
 import dev.aetherforged.block.AetherFuelerBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
@@ -40,6 +42,46 @@ public final class ModBlocks {
                     .sound(SoundType.DEEPSLATE)
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(AetherFuelerBlock.LIT) ? 12 : 2)
+    );
+
+    public static final DeferredBlock<AetherCableBlock> AETHER_CABLE = BLOCKS.registerBlock(
+            "aether_cable",
+            AetherCableBlock::new,
+            BlockBehaviour.Properties.of()
+                    .strength(1.5f, 3.0f)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops()
+    );
+
+    public static final DeferredBlock<AetherCubeBlock> AETHER_CUBE_TIER_1 = BLOCKS.registerBlock(
+            "aether_cube_tier_1",
+            props -> new AetherCubeBlock(1, 100_000, 1_000, props),
+            BlockBehaviour.Properties.of()
+                    .strength(3.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> 6)
+    );
+
+    public static final DeferredBlock<AetherCubeBlock> AETHER_CUBE_TIER_2 = BLOCKS.registerBlock(
+            "aether_cube_tier_2",
+            props -> new AetherCubeBlock(2, 250_000, 2_500, props),
+            BlockBehaviour.Properties.of()
+                    .strength(4.0f, 6.5f)
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> 8)
+    );
+
+    public static final DeferredBlock<AetherCubeBlock> AETHER_CUBE_TIER_3 = BLOCKS.registerBlock(
+            "aether_cube_tier_3",
+            props -> new AetherCubeBlock(3, 500_000, 5_000, props),
+            BlockBehaviour.Properties.of()
+                    .strength(4.5f, 7.0f)
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> 10)
     );
 
     private ModBlocks() {

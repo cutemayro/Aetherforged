@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "RSR",
+    "CCC"
+  ],
+  "key": {
+    "C": { "item": "minecraft:copper_ingot" },
+    "R": { "item": "minecraft:redstone" },
+    "S": { "item": "aetherforged:aether_shard" }
+  },
+  "result": {
+    "id": "aetherforged:aether_cable",
+    "count": 8
+  }
+}

@@ -1,5 +1,6 @@
 package dev.aetherforged;
 
+import dev.aetherforged.client.AetherCubeScreen;
 import dev.aetherforged.client.AetherFuelerScreen;
 import dev.aetherforged.registry.ModBlockEntities;
 import dev.aetherforged.registry.ModBlocks;
@@ -32,7 +33,7 @@ public class AetherforgedMod {
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
 
-        LOGGER.info("Aetherforged (NeoForge) initialized! Ready for magic and tech.");
+        LOGGER.info("Aetherforged (NeoForge 1.21.1) initialized! Ready for magic and tech.");
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -45,6 +46,10 @@ public class AetherforgedMod {
             event.accept(ModBlocks.AETHER_BLOCK);
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModBlocks.AETHER_FUELER);
+            event.accept(ModBlocks.AETHER_CABLE);
+            event.accept(ModBlocks.AETHER_CUBE_TIER_1);
+            event.accept(ModBlocks.AETHER_CUBE_TIER_2);
+            event.accept(ModBlocks.AETHER_CUBE_TIER_3);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.WAYFINDER_LANTERN);
             event.accept(ModItems.HEARTHSTONE);
@@ -62,6 +67,16 @@ public class AetherforgedMod {
                 ModBlockEntities.AETHER_FUELER.get(),
                 (be, side) -> be.getItemHandler()
         );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.AETHER_CABLE.get(),
+                (be, side) -> be.getEnergyStorage()
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.AETHER_CUBE.get(),
+                (be, side) -> be.getEnergyStorage()
+        );
     }
 
     @EventBusSubscriber(modid = MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -69,6 +84,7 @@ public class AetherforgedMod {
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
             event.register(ModMenus.AETHER_FUELER.get(), AetherFuelerScreen::new);
+            event.register(ModMenus.AETHER_CUBE.get(), AetherCubeScreen::new);
         }
     }
 }

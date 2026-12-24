@@ -50,6 +50,26 @@ public final class ModItems {
             ModBlocks.AETHER_FUELER
     );
 
+    public static final DeferredItem<BlockItem> AETHER_CABLE_ITEM = ITEMS.registerSimpleBlockItem(
+            "aether_cable",
+            ModBlocks.AETHER_CABLE
+    );
+
+    public static final DeferredItem<BlockItem> AETHER_CUBE_TIER_1_ITEM = ITEMS.registerSimpleBlockItem(
+            "aether_cube_tier_1",
+            ModBlocks.AETHER_CUBE_TIER_1
+    );
+
+    public static final DeferredItem<BlockItem> AETHER_CUBE_TIER_2_ITEM = ITEMS.registerSimpleBlockItem(
+            "aether_cube_tier_2",
+            ModBlocks.AETHER_CUBE_TIER_2
+    );
+
+    public static final DeferredItem<BlockItem> AETHER_CUBE_TIER_3_ITEM = ITEMS.registerSimpleBlockItem(
+            "aether_cube_tier_3",
+            ModBlocks.AETHER_CUBE_TIER_3
+    );
+
     private ModItems() {
     }
 

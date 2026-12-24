@@ -1,6 +1,7 @@
 package dev.aetherforged.registry;
 
 import dev.aetherforged.AetherforgedMod;
+import dev.aetherforged.menu.AetherCubeMenu;
 import dev.aetherforged.menu.AetherFuelerMenu;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +16,9 @@ public final class ModMenus {
 
     public static final Supplier<MenuType<AetherFuelerMenu>> AETHER_FUELER =
             MENUS.register("aether_fueler", () -> IMenuTypeExtension.create(AetherFuelerMenu::new));
+
+    public static final Supplier<MenuType<AetherCubeMenu>> AETHER_CUBE =
+            MENUS.register("aether_cube", () -> IMenuTypeExtension.create(AetherCubeMenu::new));
 
     private ModMenus() {
     }
