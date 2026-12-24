@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -36,11 +36,11 @@ public class WayfinderLanternItem extends Item {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
         if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
+            return InteractionResultHolder.success(stack);
         }
 
         ServerLevel serverLevel = (ServerLevel) level;
@@ -67,7 +67,7 @@ public class WayfinderLanternItem extends Item {
                             .withStyle(ChatFormatting.AQUA),
                     true
             );
-            return InteractionResult.SUCCESS;
+            return InteractionResultHolder.success(stack);
         }
 
         // Regular Right-Click: Show Spirit Trail & compass distance toward waypoint
@@ -77,7 +77,7 @@ public class WayfinderLanternItem extends Item {
                     Component.translatable("message.aetherforged.unbound").withStyle(ChatFormatting.GRAY),
                     true
             );
-            return InteractionResult.SUCCESS;
+            return InteractionResultHolder.success(stack);
         }
 
         String savedDim = nbt.getString(KEY_DIM);
@@ -88,7 +88,7 @@ public class WayfinderLanternItem extends Item {
                     Component.translatable("message.aetherforged.other_dimension").withStyle(ChatFormatting.RED),
                     true
             );
-            return InteractionResult.SUCCESS;
+            return InteractionResultHolder.success(stack);
         }
 
         int tx = nbt.getInt(KEY_X);
@@ -125,14 +125,14 @@ public class WayfinderLanternItem extends Item {
 
         serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP,
                 SoundSource.PLAYERS, 0.7F, 1.25F);
-        serverPlayer.getCooldowns().addCooldown(stack, GUIDE_COOLDOWN_TICKS);
+        serverPlayer.getCooldowns().addCooldown(this, GUIDE_COOLDOWN_TICKS);
 
         serverPlayer.displayClientMessage(
                 Component.translatable("message.aetherforged.distance", Math.round(distance), direction)
                         .withStyle(ChatFormatting.GOLD),
                 true
         );
-        return InteractionResult.SUCCESS;
+        return InteractionResultHolder.success(stack);
     }
 
     @Override

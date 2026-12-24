@@ -1,7 +1,7 @@
 package dev.aetherforged.item;
 
-import java.util.Locale;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -14,13 +14,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 public class HearthstoneItem extends Item {
@@ -37,14 +37,14 @@ public class HearthstoneItem extends Item {
     }
 
     @Override
-    public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.BOW;
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.BOW;
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);
-        return InteractionResult.CONSUME;
+        return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
 
     @Override
@@ -89,14 +89,13 @@ public class HearthstoneItem extends Item {
     }
 
     @Override
-    public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
         if (!level.isClientSide() && entity instanceof ServerPlayer player && timeLeft > 0) {
             player.displayClientMessage(
                     Component.translatable("message.aetherforged.hearthstone_canceled").withStyle(ChatFormatting.GRAY),
                     true
             );
         }
-        return false;
     }
 
     @Override
@@ -129,7 +128,7 @@ public class HearthstoneItem extends Item {
         double destX = targetPos.getX() + 0.5;
         double destY = targetPos.getY() + 0.6;
         double destZ = targetPos.getZ() + 0.5;
-        player.teleportTo(targetLevel, destX, destY, destZ, Set.of(), player.getYRot(), player.getXRot(), false);
+        player.teleportTo(targetLevel, destX, destY, destZ, Set.of(), player.getYRot(), player.getXRot());
         player.setDeltaMovement(0.0, 0.0, 0.0);
         player.fallDistance = 0.0F;
 
@@ -140,7 +139,7 @@ public class HearthstoneItem extends Item {
                 destX, destY + 0.8, destZ,
                 24, 0.5, 0.7, 0.5, 0.05);
 
-        player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
+        player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
         player.displayClientMessage(
                 Component.translatable("message.aetherforged.hearthstone_used").withStyle(ChatFormatting.LIGHT_PURPLE),
                 true

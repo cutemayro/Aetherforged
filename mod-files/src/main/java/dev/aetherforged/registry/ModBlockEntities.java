@@ -15,7 +15,7 @@ public final class ModBlockEntities {
     public static final Supplier<BlockEntityType<AetherFuelerBlockEntity>> AETHER_FUELER =
             BLOCK_ENTITIES.register(
                     "aether_fueler",
-                    () -> new BlockEntityType<>(AetherFuelerBlockEntity::new, ModBlocks.AETHER_FUELER.get())
+                    () -> BlockEntityType.Builder.of(AetherFuelerBlockEntity::new, ModBlocks.AETHER_FUELER.get()).build(null)
             );
 
     private ModBlockEntities() {
