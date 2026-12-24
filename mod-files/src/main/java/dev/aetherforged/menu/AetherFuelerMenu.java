@@ -4,6 +4,9 @@ import dev.aetherforged.block.entity.AetherFuelerBlockEntity;
 import dev.aetherforged.registry.ModBlocks;
 import dev.aetherforged.registry.ModItems;
 import dev.aetherforged.registry.ModMenus;
+import dev.aetherforged.util.SideConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,12 +27,12 @@ public class AetherFuelerMenu extends AbstractContainerMenu {
     public AetherFuelerMenu(int containerId, Inventory inv, FriendlyByteBuf extraData) {
         this(containerId, inv,
                 (AetherFuelerBlockEntity) inv.player.level().getBlockEntity(extraData.readBlockPos()),
-                new SimpleContainerData(4));
+                new SimpleContainerData(5));
     }
 
     public AetherFuelerMenu(int containerId, Inventory inv, AetherFuelerBlockEntity entity, ContainerData data) {
         super(ModMenus.AETHER_FUELER.get(), containerId);
-        checkContainerDataCount(data, 4);
+        checkContainerDataCount(data, 5);
         this.blockEntity = entity;
         this.level = inv.player.level();
         this.data = data;
@@ -44,6 +47,18 @@ public class AetherFuelerMenu extends AbstractContainerMenu {
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
         addDataSlots(data);
+    }
+
+    public BlockPos getBlockPos() {
+        return blockEntity.getBlockPos();
+    }
+
+    public Direction getFacing() {
+        return blockEntity.getFacing();
+    }
+
+    public SideConfig.SideMode getSideMode(Direction side) {
+        return SideConfig.unpackMode(data.get(4), side);
     }
 
     public int getEnergy() { return data.get(0); }

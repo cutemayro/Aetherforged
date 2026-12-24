@@ -1,6 +1,8 @@
 package dev.aetherforged;
 
+import dev.aetherforged.client.AetherCubeScreen;
 import dev.aetherforged.client.AetherFuelerScreen;
+import dev.aetherforged.network.CycleSideConfigPayload;
 import dev.aetherforged.registry.ModBlockEntities;
 import dev.aetherforged.registry.ModBlocks;
 import dev.aetherforged.registry.ModItems;
@@ -15,6 +17,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,8 +35,9 @@ public class AetherforgedMod {
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(this::registerPayloads);
 
-        LOGGER.info("Aetherforged (NeoForge) initialized! Ready for magic and tech.");
+        LOGGER.info("Aetherforged (NeoForge 1.21.4) initialized! Ready for magic and tech.");
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -45,22 +50,46 @@ public class AetherforgedMod {
             event.accept(ModBlocks.AETHER_BLOCK);
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModBlocks.AETHER_FUELER);
+            event.accept(ModBlocks.AETHER_CABLE);
+            event.accept(ModBlocks.AETHER_CUBE_TIER_1);
+            event.accept(ModBlocks.AETHER_CUBE_TIER_2);
+            event.accept(ModBlocks.AETHER_CUBE_TIER_3);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.AETHER_WRENCH);
             event.accept(ModItems.WAYFINDER_LANTERN);
             event.accept(ModItems.HEARTHSTONE);
         }
+    }
+
+    private void registerPayloads(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToServer(
+                CycleSideConfigPayload.TYPE,
+                CycleSideConfigPayload.STREAM_CODEC,
+                CycleSideConfigPayload::handle
+        );
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.AETHER_FUELER.get(),
-                (be, side) -> be.getEnergyStorage()
+                (be, side) -> be.getEnergyStorage(side)
         );
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.AETHER_FUELER.get(),
                 (be, side) -> be.getItemHandler()
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.AETHER_CABLE.get(),
+                (be, side) -> be.getEnergyStorage(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.AETHER_CUBE.get(),
+                (be, side) -> be.getEnergyStorage(side)
         );
     }
 
@@ -69,6 +98,7 @@ public class AetherforgedMod {
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
             event.register(ModMenus.AETHER_FUELER.get(), AetherFuelerScreen::new);
+            event.register(ModMenus.AETHER_CUBE.get(), AetherCubeScreen::new);
         }
     }
 }

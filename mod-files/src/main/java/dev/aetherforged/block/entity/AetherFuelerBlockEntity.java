@@ -4,6 +4,7 @@ import dev.aetherforged.block.AetherFuelerBlock;
 import dev.aetherforged.menu.AetherFuelerMenu;
 import dev.aetherforged.registry.ModBlockEntities;
 import dev.aetherforged.registry.ModItems;
+import dev.aetherforged.util.SideConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -25,12 +26,18 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
-public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider {
+public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider, SideConfig.Configurable {
     public static final int CAPACITY = 10_000;
-    public static final int GENERATION_RATE = 100; // FE/t
-    public static final int MAX_BURN_TICKS = 100;  // 100 ticks * 100 FE/t = 10,000 FE per Piece of Aether
+    public static final int GENERATION_RATE = 100;
+    public static final int MAX_BURN_TICKS = 100;
+
+    private static final SideConfig.SideMode[] ALLOWED_MODES = {
+            SideConfig.SideMode.NONE,
+            SideConfig.SideMode.OUTPUT
+    };
 
     private int burnTime = 0;
+    private final SideConfig sideConfig = new SideConfig(SideConfig.SideMode.OUTPUT);
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(1) {
         @Override
@@ -59,6 +66,7 @@ public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider
                 case 1 -> energyStorage.getMaxEnergyStored();
                 case 2 -> burnTime;
                 case 3 -> MAX_BURN_TICKS;
+                case 4 -> sideConfig.pack();
                 default -> 0;
             };
         }
@@ -75,7 +83,7 @@ public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider
 
         @Override
         public int getCount() {
-            return 4;
+            return 5;
         }
     };
 
@@ -87,8 +95,40 @@ public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider
         return itemHandler;
     }
 
-    public IEnergyStorage getEnergyStorage() {
+    @Nullable
+    public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        if (side != null && !sideConfig.getMode(side).allowsOutput()) {
+            return null;
+        }
         return energyStorage;
+    }
+
+    @Override
+    public SideConfig getSideConfig() {
+        return sideConfig;
+    }
+
+    @Override
+    public Direction getFacing() {
+        BlockState state = getBlockState();
+        if (state.hasProperty(AetherFuelerBlock.FACING)) {
+            return state.getValue(AetherFuelerBlock.FACING);
+        }
+        return Direction.NORTH;
+    }
+
+    @Override
+    public SideConfig.SideMode[] getAllowedSideModes() {
+        return ALLOWED_MODES;
+    }
+
+    @Override
+    public void onSideConfigChanged(Direction worldSide) {
+        setChanged();
+        if (this.level != null) {
+            this.level.invalidateCapabilities(this.worldPosition);
+            this.level.updateNeighborsAt(this.worldPosition, this.getBlockState().getBlock());
+        }
     }
 
     public ContainerData getData() {
@@ -137,6 +177,9 @@ public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider
 
         if (be.energyStorage.getEnergyStored() > 0) {
             for (Direction dir : Direction.values()) {
+                if (!be.sideConfig.getMode(dir).allowsOutput()) {
+                    continue;
+                }
                 if (be.energyStorage.getEnergyStored() <= 0) {
                     break;
                 }
@@ -170,6 +213,7 @@ public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider
         tag.put("Inventory", itemHandler.serializeNBT(registries));
         tag.putInt("BurnTime", burnTime);
         tag.put("Energy", energyStorage.serializeNBT(registries));
+        sideConfig.save(tag);
     }
 
     @Override
@@ -182,6 +226,7 @@ public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider
         if (tag.contains("Energy")) {
             energyStorage.deserializeNBT(registries, tag.get("Energy"));
         }
+        sideConfig.load(tag);
     }
 
     @Override

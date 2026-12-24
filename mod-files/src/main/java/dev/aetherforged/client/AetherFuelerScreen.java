@@ -12,6 +12,8 @@ public class AetherFuelerScreen extends AbstractContainerScreen<AetherFuelerMenu
     private static final int BAR_W = 18;
     private static final int BAR_H = 50;
 
+    private final SideConfigOverlay sideConfigOverlay = new SideConfigOverlay();
+
     public AetherFuelerScreen(AetherFuelerMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
         this.imageWidth = 176;
@@ -65,6 +67,11 @@ public class AetherFuelerScreen extends AbstractContainerScreen<AetherFuelerMenu
             gui.fill(bx, by + BAR_H - fillH, bx + BAR_W, by + BAR_H, 0xFF39BFE3);
             gui.fill(bx + 2, by + BAR_H - fillH, bx + 5, by + BAR_H, 0xFFA5F4FF);
         }
+
+        sideConfigOverlay.render(
+                gui, this.font, this.leftPos, this.topPos, this.imageWidth,
+                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY
+        );
     }
 
     private void drawSlot(GuiGraphics gui, int x, int y) {
@@ -80,8 +87,23 @@ public class AetherFuelerScreen extends AbstractContainerScreen<AetherFuelerMenu
     }
 
     @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (sideConfigOverlay.mouseClicked(
+                mouseX, mouseY, button,
+                this.leftPos, this.topPos, this.imageWidth, this.menu.getBlockPos())) {
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
     public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
         super.render(gui, mouseX, mouseY, partialTick);
+        if (sideConfigOverlay.renderTooltip(
+                gui, this.font, this.leftPos, this.topPos, this.imageWidth,
+                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY)) {
+            return;
+        }
         this.renderTooltip(gui, mouseX, mouseY);
 
         int bx = this.leftPos + BAR_X;
