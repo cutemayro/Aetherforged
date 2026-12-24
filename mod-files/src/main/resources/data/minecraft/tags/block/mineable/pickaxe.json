@@ -3,6 +3,10 @@
   "values": [
     "aetherforged:aether_ore",
     "aetherforged:aether_block",
-    "aetherforged:aether_fueler"
+    "aetherforged:aether_fueler",
+    "aetherforged:aether_cable",
+    "aetherforged:aether_cube_tier_1",
+    "aetherforged:aether_cube_tier_2",
+    "aetherforged:aether_cube_tier_3"
   ]
 }
