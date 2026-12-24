@@ -1,6 +1,7 @@
 package dev.aetherforged.registry;
 
 import dev.aetherforged.AetherforgedMod;
+import dev.aetherforged.item.AetherWrenchItem;
 import dev.aetherforged.item.HearthstoneItem;
 import dev.aetherforged.item.WayfinderLanternItem;
 import net.minecraft.world.item.BlockItem;
@@ -21,6 +22,12 @@ public final class ModItems {
     public static final DeferredItem<Item> AETHER_SHARD = ITEMS.registerSimpleItem(
             "aether_shard",
             new Item.Properties().rarity(Rarity.UNCOMMON)
+    );
+
+    public static final DeferredItem<Item> AETHER_WRENCH = ITEMS.registerItem(
+            "aether_wrench",
+            AetherWrenchItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)
     );
 
     public static final DeferredItem<Item> WAYFINDER_LANTERN = ITEMS.registerItem(

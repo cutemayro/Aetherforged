@@ -20,6 +20,7 @@ public class AetherCableBlockEntity extends BlockEntity {
     private final EnergyStorage energyStorage = new EnergyStorage(TRANSFER_RATE, TRANSFER_RATE, TRANSFER_RATE);
     private final int[] inputCooldown = new int[6];
     private final IEnergyStorage[] sidedWrappers = new IEnergyStorage[6];
+    private int blockedMask = 0;
 
     public AetherCableBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AETHER_CABLE.get(), pos, state);
@@ -28,7 +29,30 @@ public class AetherCableBlockEntity extends BlockEntity {
         }
     }
 
+    public boolean isSideBlocked(Direction dir) {
+        return (blockedMask & (1 << dir.ordinal())) != 0;
+    }
+
+    public void setSideBlocked(Direction dir, boolean blocked) {
+        int bit = 1 << dir.ordinal();
+        int updated = blocked ? (blockedMask | bit) : (blockedMask & ~bit);
+        if (updated != blockedMask) {
+            blockedMask = updated;
+            setChanged();
+        }
+    }
+
+    public boolean toggleSideBlocked(Direction dir) {
+        boolean next = !isSideBlocked(dir);
+        setSideBlocked(dir, next);
+        return next;
+    }
+
+    @Nullable
     public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        if (side != null && isSideBlocked(side)) {
+            return null;
+        }
         return side != null ? sidedWrappers[side.ordinal()] : energyStorage;
     }
 
@@ -45,6 +69,7 @@ public class AetherCableBlockEntity extends BlockEntity {
         boolean changed = false;
         // First pass: push to non-cable energy consumers (machines, storage cubes)
         for (Direction dir : Direction.values()) {
+            if (be.isSideBlocked(dir)) continue;
             if (be.inputCooldown[dir.ordinal()] > 0) continue;
             if (be.energyStorage.getEnergyStored() <= 0) break;
             BlockPos targetPos = pos.relative(dir);
@@ -65,20 +90,25 @@ public class AetherCableBlockEntity extends BlockEntity {
 
         // Second pass: push smoothly along adjacent cables
         for (Direction dir : Direction.values()) {
+            if (be.isSideBlocked(dir)) continue;
             if (be.inputCooldown[dir.ordinal()] > 0) continue;
             if (be.energyStorage.getEnergyStored() <= 0) break;
             BlockPos targetPos = pos.relative(dir);
             if (level.getBlockEntity(targetPos) instanceof AetherCableBlockEntity other) {
+                if (other.isSideBlocked(dir.getOpposite())) continue;
                 int myEnergy = be.energyStorage.getEnergyStored();
                 int otherEnergy = other.energyStorage.getEnergyStored();
                 if (myEnergy > otherEnergy + 1) {
                     int diff = (myEnergy - otherEnergy) / 2;
                     int toSend = Math.min(TRANSFER_RATE, diff);
-                    int accepted = other.getEnergyStorage(dir.getOpposite()).receiveEnergy(toSend, false);
-                    if (accepted > 0) {
-                        be.energyStorage.extractEnergy(accepted, false);
-                        other.setChanged();
-                        changed = true;
+                    IEnergyStorage targetStorage = other.getEnergyStorage(dir.getOpposite());
+                    if (targetStorage != null) {
+                        int accepted = targetStorage.receiveEnergy(toSend, false);
+                        if (accepted > 0) {
+                            be.energyStorage.extractEnergy(accepted, false);
+                            other.setChanged();
+                            changed = true;
+                        }
                     }
                 }
             }
@@ -98,6 +128,9 @@ public class AetherCableBlockEntity extends BlockEntity {
 
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {
+            if (isSideBlocked(side)) {
+                return 0;
+            }
             int accepted = energyStorage.receiveEnergy(toReceive, simulate);
             if (!simulate && accepted > 0) {
                 inputCooldown[side.ordinal()] = INPUT_LOCK_TICKS;
@@ -108,6 +141,9 @@ public class AetherCableBlockEntity extends BlockEntity {
 
         @Override
         public int extractEnergy(int toExtract, boolean simulate) {
+            if (isSideBlocked(side)) {
+                return 0;
+            }
             int extracted = energyStorage.extractEnergy(toExtract, simulate);
             if (!simulate && extracted > 0) {
                 setChanged();
@@ -127,12 +163,12 @@ public class AetherCableBlockEntity extends BlockEntity {
 
         @Override
         public boolean canExtract() {
-            return energyStorage.canExtract();
+            return !isSideBlocked(side) && energyStorage.canExtract();
         }
 
         @Override
         public boolean canReceive() {
-            return energyStorage.canReceive();
+            return !isSideBlocked(side) && energyStorage.canReceive();
         }
     }
 
@@ -140,6 +176,7 @@ public class AetherCableBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Energy", energyStorage.serializeNBT(registries));
+        tag.putInt("BlockedMask", blockedMask);
     }
 
     @Override
@@ -148,5 +185,6 @@ public class AetherCableBlockEntity extends BlockEntity {
         if (tag.contains("Energy")) {
             energyStorage.deserializeNBT(registries, tag.get("Energy"));
         }
+        blockedMask = tag.getInt("BlockedMask");
     }
 }

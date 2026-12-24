@@ -51,6 +51,7 @@ public class AetherforgedMod {
             event.accept(ModBlocks.AETHER_CUBE_TIER_2);
             event.accept(ModBlocks.AETHER_CUBE_TIER_3);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.AETHER_WRENCH);
             event.accept(ModItems.WAYFINDER_LANTERN);
             event.accept(ModItems.HEARTHSTONE);
         }

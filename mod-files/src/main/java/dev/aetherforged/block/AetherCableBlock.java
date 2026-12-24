@@ -117,19 +117,34 @@ public class AetherCableBlock extends BaseEntityBlock {
                                    BlockPos neighborPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
         if (!level.isClientSide()) {
-            BlockState updated = state;
-            for (Direction dir : Direction.values()) {
-                updated = updated.setValue(PROPERTY_BY_DIRECTION.get(dir), canConnectTo(level, pos, dir));
-            }
-            if (!updated.equals(state)) {
-                level.setBlock(pos, updated, Block.UPDATE_ALL);
-            }
+            refreshConnections(level, pos);
+        }
+    }
+
+    public void refreshConnections(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof AetherCableBlock)) {
+            return;
+        }
+        BlockState updated = state;
+        for (Direction dir : Direction.values()) {
+            updated = updated.setValue(PROPERTY_BY_DIRECTION.get(dir), canConnectTo(level, pos, dir));
+        }
+        if (!updated.equals(state)) {
+            level.setBlock(pos, updated, Block.UPDATE_ALL);
         }
     }
 
     private boolean canConnectTo(Level level, BlockPos pos, Direction dir) {
+        if (level.getBlockEntity(pos) instanceof AetherCableBlockEntity be && be.isSideBlocked(dir)) {
+            return false;
+        }
         BlockPos target = pos.relative(dir);
         if (level.getBlockState(target).getBlock() instanceof AetherCableBlock) {
+            if (level.getBlockEntity(target) instanceof AetherCableBlockEntity other
+                    && other.isSideBlocked(dir.getOpposite())) {
+                return false;
+            }
             return true;
         }
         return level.getCapability(Capabilities.EnergyStorage.BLOCK, target, dir.getOpposite()) != null;

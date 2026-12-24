@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    " SS",
+    "S  "
+  ],
+  "key": {
+    "S": {
+      "item": "aetherforged:aether_shard"
+    }
+  },
+  "result": {
+    "id": "aetherforged:aether_wrench",
+    "count": 1
+  }
+}

@@ -1,6 +1,7 @@
 {
   "item.aetherforged.aether_shard": "Aether Shard",
   "item.aetherforged.aether_piece": "Piece of Aether",
+  "item.aetherforged.aether_wrench": "Aether Wrench",
   "item.aetherforged.wayfinder_lantern": "Wayfinder's Lantern",
   "item.aetherforged.hearthstone": "Hearthstone",
   "block.aetherforged.aether_ore": "Aether Ore",
@@ -16,6 +17,8 @@
   "message.aetherforged.other_dimension": "\u2726 Waypoint is in another dimension",
   "message.aetherforged.distance": "\u2726 Waypoint: %sm %s",
   "message.aetherforged.hearthstone_used": "\u2726 Returned safely to your spawn point",
+  "message.aetherforged.wrench_disconnected": "\u2726 Cable side %s disconnected",
+  "message.aetherforged.wrench_connected": "\u2726 Cable side %s connected",
   "tooltip.aetherforged.lantern.bound": "Attuned: %s, %s, %s",
   "tooltip.aetherforged.lantern.unbound": "Not yet attuned",
   "tooltip.aetherforged.lantern.bind_hint": "Sneak + Right-Click: Bind waypoint",
@@ -24,5 +27,7 @@
   "tooltip.aetherforged.hearthstone.cooldown": "Cooldown: 10 seconds",
   "message.aetherforged.hearthstone_channeling": "\u2726 Recalling... %ss",
   "message.aetherforged.hearthstone_canceled": "\u2726 Recall canceled",
-  "tooltip.aetherforged.hearthstone.hold_hint": "Hold Right-Click (2.5s) to channel recall"
+  "tooltip.aetherforged.hearthstone.hold_hint": "Hold Right-Click (2.5s) to channel recall",
+  "tooltip.aetherforged.wrench.toggle_hint": "Right-Click cable: Toggle side connection",
+  "tooltip.aetherforged.wrench.dismantle_hint": "Sneak + Right-Click: Dismantle Aether machines & cables"
 }
