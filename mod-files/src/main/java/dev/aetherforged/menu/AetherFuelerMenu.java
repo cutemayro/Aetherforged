@@ -61,6 +61,10 @@ public class AetherFuelerMenu extends AbstractContainerMenu {
         return SideConfig.unpackMode(data.get(4), side);
     }
 
+    public boolean isAutoEject() {
+        return SideConfig.unpackAutoEject(data.get(4));
+    }
+
     public int getEnergy() { return data.get(0); }
     public int getMaxEnergy() { return data.get(1); }
     public int getBurnTime() { return data.get(2); }

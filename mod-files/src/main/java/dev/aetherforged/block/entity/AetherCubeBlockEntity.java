@@ -121,7 +121,7 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider, 
                 be.inputCooldown[i]--;
             }
         }
-        if (be.energyStorage.getEnergyStored() <= 0) {
+        if (!be.sideConfig.isAutoEject() || be.energyStorage.getEnergyStored() <= 0) {
             return;
         }
         boolean changed = false;

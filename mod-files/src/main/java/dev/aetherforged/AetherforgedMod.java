@@ -3,6 +3,7 @@ package dev.aetherforged;
 import dev.aetherforged.client.AetherCubeScreen;
 import dev.aetherforged.client.AetherFuelerScreen;
 import dev.aetherforged.network.CycleSideConfigPayload;
+import dev.aetherforged.network.ToggleAutoEjectPayload;
 import dev.aetherforged.registry.ModBlockEntities;
 import dev.aetherforged.registry.ModBlocks;
 import dev.aetherforged.registry.ModItems;
@@ -67,6 +68,11 @@ public class AetherforgedMod {
                 CycleSideConfigPayload.TYPE,
                 CycleSideConfigPayload.STREAM_CODEC,
                 CycleSideConfigPayload::handle
+        );
+        registrar.playToServer(
+                ToggleAutoEjectPayload.TYPE,
+                ToggleAutoEjectPayload.STREAM_CODEC,
+                ToggleAutoEjectPayload::handle
         );
     }
 

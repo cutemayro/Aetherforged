@@ -31,5 +31,6 @@
   "tooltip.aetherforged.wrench.toggle_hint": "Right-Click cable: Toggle side connection",
   "tooltip.aetherforged.wrench.dismantle_hint": "Sneak + Right-Click: Dismantle Aether machines & cables",
   "tooltip.aetherforged.side_config.button": "Side Configuration",
-  "tooltip.aetherforged.side_config.hint": "Click: cycle | Shift-Click: reverse"
+  "tooltip.aetherforged.side_config.hint": "Click: cycle | Shift-Click: reverse",
+  "tooltip.aetherforged.side_config.eject_hint": "Click to toggle pushing to adjacent blocks"
 }

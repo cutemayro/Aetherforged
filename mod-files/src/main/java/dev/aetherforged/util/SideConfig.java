@@ -82,7 +82,10 @@ public class SideConfig {
         void onSideConfigChanged(Direction worldSide);
     }
 
+    private static final int AUTO_EJECT_BIT = 1 << 12;
+
     private final SideMode[] modes = new SideMode[6];
+    private boolean autoEject = true;
 
     public SideConfig(SideMode defaultMode) {
         for (int i = 0; i < 6; i++) {
@@ -96,6 +99,19 @@ public class SideConfig {
 
     public void setMode(Direction side, SideMode mode) {
         modes[side.ordinal()] = mode;
+    }
+
+    public boolean isAutoEject() {
+        return autoEject;
+    }
+
+    public void setAutoEject(boolean autoEject) {
+        this.autoEject = autoEject;
+    }
+
+    public boolean toggleAutoEject() {
+        this.autoEject = !this.autoEject;
+        return this.autoEject;
     }
 
     public SideMode cycle(Direction side, SideMode[] allowed, boolean reverse) {
@@ -120,6 +136,9 @@ public class SideConfig {
         for (int i = 0; i < 6; i++) {
             packed |= (modes[i].ordinal() & 0x3) << (i * 2);
         }
+        if (autoEject) {
+            packed |= AUTO_EJECT_BIT;
+        }
         return packed;
     }
 
@@ -129,12 +148,17 @@ public class SideConfig {
         return ord < values.length ? values[ord] : SideMode.NONE;
     }
 
+    public static boolean unpackAutoEject(int packed) {
+        return (packed & AUTO_EJECT_BIT) != 0;
+    }
+
     public void save(CompoundTag tag) {
         int[] raw = new int[6];
         for (int i = 0; i < 6; i++) {
             raw[i] = modes[i].ordinal();
         }
         tag.putIntArray("SideConfig", raw);
+        tag.putBoolean("AutoEject", autoEject);
     }
 
     public void load(CompoundTag tag) {
@@ -147,6 +171,11 @@ public class SideConfig {
                     modes[i] = values[ord];
                 }
             }
+        }
+        if (tag.contains("AutoEject")) {
+            autoEject = tag.getBoolean("AutoEject");
+        } else {
+            autoEject = true;
         }
     }
 }

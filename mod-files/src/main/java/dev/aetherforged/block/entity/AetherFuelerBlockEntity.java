@@ -175,7 +175,7 @@ public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider
             dirty = true;
         }
 
-        if (be.energyStorage.getEnergyStored() > 0) {
+        if (be.sideConfig.isAutoEject() && be.energyStorage.getEnergyStored() > 0) {
             for (Direction dir : Direction.values()) {
                 if (!be.sideConfig.getMode(dir).allowsOutput()) {
                     continue;

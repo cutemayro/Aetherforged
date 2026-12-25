@@ -67,7 +67,7 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
 
         sideConfigOverlay.render(
                 gui, this.font, this.leftPos, this.topPos, this.imageWidth,
-                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY
+                this.menu.getFacing(), this.menu::getSideMode, this.menu.isAutoEject(), mouseX, mouseY
         );
     }
 
@@ -103,7 +103,7 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
         super.render(gui, mouseX, mouseY, partialTick);
         if (!sideConfigOverlay.renderTooltip(
                 gui, this.font, this.leftPos, this.topPos, this.imageWidth,
-                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY)) {
+                this.menu.getFacing(), this.menu::getSideMode, this.menu.isAutoEject(), mouseX, mouseY)) {
             this.renderTooltip(gui, mouseX, mouseY);
         }
     }

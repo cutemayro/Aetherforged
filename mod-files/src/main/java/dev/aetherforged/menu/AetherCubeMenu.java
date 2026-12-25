@@ -50,6 +50,10 @@ public class AetherCubeMenu extends AbstractContainerMenu {
         return SideConfig.unpackMode(data.get(4), side);
     }
 
+    public boolean isAutoEject() {
+        return SideConfig.unpackAutoEject(data.get(4));
+    }
+
     public int getTier() {
         return tier;
     }
