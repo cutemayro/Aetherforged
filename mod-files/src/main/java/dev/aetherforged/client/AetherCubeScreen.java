@@ -25,13 +25,11 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
         int x = this.leftPos;
         int y = this.topPos;
 
-        // Clean compact dark-slate panel
         gui.fill(x, y, x + imageWidth, y + imageHeight, 0xFF1F222C);
         gui.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, 0xFF343848);
         gui.fill(x + 1, y + 1, x + imageWidth - 1, y + 2, 0xFF5D647D);
         gui.fill(x + 1, y + 1, x + 2, y + imageHeight - 1, 0xFF5D647D);
 
-        // Horizontal FE bar frame
         int bx = x + BAR_X;
         int by = y + BAR_Y;
         gui.fill(bx - 1, by - 1, bx + BAR_W + 1, by + BAR_H + 1, 0xFF14161D);
@@ -44,15 +42,12 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
 
         if (fillW > 0) {
             if (tier == 1) {
-                // Tier 1: first gradient color (cyan/blue)
                 gui.fill(bx, by, bx + fillW, by + BAR_H, 0xFF48C8E8);
                 gui.fill(bx, by + 2, bx + fillW, by + 5, 0xFFA5F4FF);
             } else if (tier == 3) {
-                // Tier 3: last gradient color (amethyst/purple)
                 gui.fill(bx, by, bx + fillW, by + BAR_H, 0xFF8C5CE6);
                 gui.fill(bx, by + 2, bx + fillW, by + 5, 0xFFD8B8FF);
             } else {
-                // Tier 2: full blue-to-purple gradient across the horizontal bar
                 for (int px = 0; px < fillW; px++) {
                     float t = (float) px / Math.max(1, BAR_W - 1);
                     int r = (int) (0x48 + (0x9C - 0x48) * t);
@@ -72,7 +67,7 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
 
         sideConfigOverlay.render(
                 gui, this.font, this.leftPos, this.topPos, this.imageWidth,
-                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY
+                this.menu.getFacing(), this.menu::getSideMode, this.menu.isAutoEject(), mouseX, mouseY
         );
     }
 
@@ -108,7 +103,7 @@ public class AetherCubeScreen extends AbstractContainerScreen<AetherCubeMenu> {
         super.render(gui, mouseX, mouseY, partialTick);
         if (!sideConfigOverlay.renderTooltip(
                 gui, this.font, this.leftPos, this.topPos, this.imageWidth,
-                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY)) {
+                this.menu.getFacing(), this.menu::getSideMode, this.menu.isAutoEject(), mouseX, mouseY)) {
             this.renderTooltip(gui, mouseX, mouseY);
         }
     }

@@ -70,7 +70,7 @@ public class AetherFuelerScreen extends AbstractContainerScreen<AetherFuelerMenu
 
         sideConfigOverlay.render(
                 gui, this.font, this.leftPos, this.topPos, this.imageWidth,
-                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY
+                this.menu.getFacing(), this.menu::getSideMode, this.menu.isAutoEject(), mouseX, mouseY
         );
     }
 
@@ -101,7 +101,7 @@ public class AetherFuelerScreen extends AbstractContainerScreen<AetherFuelerMenu
         super.render(gui, mouseX, mouseY, partialTick);
         if (sideConfigOverlay.renderTooltip(
                 gui, this.font, this.leftPos, this.topPos, this.imageWidth,
-                this.menu.getFacing(), this.menu::getSideMode, mouseX, mouseY)) {
+                this.menu.getFacing(), this.menu::getSideMode, this.menu.isAutoEject(), mouseX, mouseY)) {
             return;
         }
         this.renderTooltip(gui, mouseX, mouseY);

@@ -28,8 +28,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider, SideConfig.Configurable {
     public static final int CAPACITY = 10_000;
-    public static final int GENERATION_RATE = 100; // FE/t
-    public static final int MAX_BURN_TICKS = 100;  // 100 ticks * 100 FE/t = 10,000 FE per Piece of Aether
+    public static final int GENERATION_RATE = 100;
+    public static final int MAX_BURN_TICKS = 100;
 
     private static final SideConfig.SideMode[] ALLOWED_MODES = {
             SideConfig.SideMode.NONE,
@@ -175,7 +175,7 @@ public class AetherFuelerBlockEntity extends BlockEntity implements MenuProvider
             dirty = true;
         }
 
-        if (be.energyStorage.getEnergyStored() > 0) {
+        if (be.sideConfig.isAutoEject() && be.energyStorage.getEnergyStored() > 0) {
             for (Direction dir : Direction.values()) {
                 if (!be.sideConfig.getMode(dir).allowsOutput()) {
                     continue;

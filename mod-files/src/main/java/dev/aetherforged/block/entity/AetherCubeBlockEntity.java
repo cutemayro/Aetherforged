@@ -39,7 +39,6 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider, 
     private final int[] inputCooldown = new int[6];
     private final IEnergyStorage[] sidedWrappers = new IEnergyStorage[6];
 
-    // Split 32-bit ints into low/high 16-bit halves so ContainerData never overflows on 100k–500k FE
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
@@ -55,7 +54,6 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider, 
 
         @Override
         public void set(int index, int value) {
-            // Client-side sync handled inside AetherCubeMenu
         }
 
         @Override
@@ -123,7 +121,7 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider, 
                 be.inputCooldown[i]--;
             }
         }
-        if (be.energyStorage.getEnergyStored() <= 0) {
+        if (!be.sideConfig.isAutoEject() || be.energyStorage.getEnergyStored() <= 0) {
             return;
         }
         boolean changed = false;
@@ -132,7 +130,6 @@ public class AetherCubeBlockEntity extends BlockEntity implements MenuProvider, 
             if (!mode.allowsOutput()) {
                 continue;
             }
-            // Never push energy right back into a BOTH face that is actively feeding us
             if (mode == SideConfig.SideMode.BOTH && be.inputCooldown[dir.ordinal()] > 0) {
                 continue;
             }
