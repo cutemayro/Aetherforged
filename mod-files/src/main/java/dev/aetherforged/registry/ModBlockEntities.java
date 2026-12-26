@@ -4,6 +4,7 @@ import dev.aetherforged.AetherforgedMod;
 import dev.aetherforged.block.entity.AetherCableBlockEntity;
 import dev.aetherforged.block.entity.AetherCubeBlockEntity;
 import dev.aetherforged.block.entity.AetherFuelerBlockEntity;
+import dev.aetherforged.block.entity.AetherInfuserBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -18,6 +19,12 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register(
                     "aether_fueler",
                     () -> BlockEntityType.Builder.of(AetherFuelerBlockEntity::new, ModBlocks.AETHER_FUELER.get()).build(null)
+            );
+
+    public static final Supplier<BlockEntityType<AetherInfuserBlockEntity>> AETHER_INFUSER =
+            BLOCK_ENTITIES.register(
+                    "aether_infuser",
+                    () -> BlockEntityType.Builder.of(AetherInfuserBlockEntity::new, ModBlocks.AETHER_INFUSER.get()).build(null)
             );
 
     public static final Supplier<BlockEntityType<AetherCableBlockEntity>> AETHER_CABLE =

@@ -57,6 +57,11 @@ public final class ModItems {
             ModBlocks.AETHER_FUELER
     );
 
+    public static final DeferredItem<BlockItem> AETHER_INFUSER_ITEM = ITEMS.registerSimpleBlockItem(
+            "aether_infuser",
+            ModBlocks.AETHER_INFUSER
+    );
+
     public static final DeferredItem<BlockItem> AETHER_CABLE_ITEM = ITEMS.registerSimpleBlockItem(
             "aether_cable",
             ModBlocks.AETHER_CABLE

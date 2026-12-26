@@ -4,6 +4,7 @@ import dev.aetherforged.AetherforgedMod;
 import dev.aetherforged.block.AetherCableBlock;
 import dev.aetherforged.block.AetherCubeBlock;
 import dev.aetherforged.block.AetherFuelerBlock;
+import dev.aetherforged.block.AetherInfuserBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -42,6 +43,16 @@ public final class ModBlocks {
                     .sound(SoundType.DEEPSLATE)
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(AetherFuelerBlock.LIT) ? 12 : 2)
+    );
+
+    public static final DeferredBlock<AetherInfuserBlock> AETHER_INFUSER = BLOCKS.registerBlock(
+            "aether_infuser",
+            AetherInfuserBlock::new,
+            BlockBehaviour.Properties.of()
+                    .strength(3.5f, 6.0f)
+                    .sound(SoundType.DEEPSLATE)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> state.getValue(AetherInfuserBlock.LIT) ? 12 : 2)
     );
 
     public static final DeferredBlock<AetherCableBlock> AETHER_CABLE = BLOCKS.registerBlock(

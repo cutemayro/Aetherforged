@@ -8,6 +8,8 @@
   "block.aetherforged.aether_block": "Block of Aether",
   "block.aetherforged.aether_fueler": "Aether Fueler",
   "container.aetherforged.aether_fueler": "Aether Fueler",
+  "block.aetherforged.aether_infuser": "Aether Infuser",
+  "container.aetherforged.aether_infuser": "Aether Infuser",
   "block.aetherforged.aether_cable": "Aether Cable",
   "block.aetherforged.aether_cube_tier_1": "Aether Cube (Tier 1)",
   "block.aetherforged.aether_cube_tier_2": "Aether Cube (Tier 2)",
