@@ -3,6 +3,7 @@ package dev.aetherforged.item;
 import dev.aetherforged.block.AetherCableBlock;
 import dev.aetherforged.block.AetherCubeBlock;
 import dev.aetherforged.block.AetherFuelerBlock;
+import dev.aetherforged.block.AetherInfuserBlock;
 import dev.aetherforged.block.entity.AetherCableBlockEntity;
 import java.util.List;
 import java.util.Locale;
@@ -45,7 +46,8 @@ public class AetherWrenchItem extends Item {
         if (player.isShiftKeyDown()
                 && (block instanceof AetherCableBlock
                 || block instanceof AetherCubeBlock
-                || block instanceof AetherFuelerBlock)) {
+                || block instanceof AetherFuelerBlock
+                || block instanceof AetherInfuserBlock)) {
             if (!level.isClientSide()) {
                 ItemStack drop = new ItemStack(block);
                 if (!player.getAbilities().instabuild) {
