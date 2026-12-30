@@ -2,12 +2,14 @@ package dev.aetherforged;
 
 import dev.aetherforged.client.AetherCubeScreen;
 import dev.aetherforged.client.AetherFuelerScreen;
+import dev.aetherforged.client.AetherInfuserScreen;
 import dev.aetherforged.network.CycleSideConfigPayload;
 import dev.aetherforged.network.ToggleAutoEjectPayload;
 import dev.aetherforged.registry.ModBlockEntities;
 import dev.aetherforged.registry.ModBlocks;
 import dev.aetherforged.registry.ModItems;
 import dev.aetherforged.registry.ModMenus;
+import dev.aetherforged.registry.ModRecipes;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -33,6 +35,7 @@ public class AetherforgedMod {
         ModItems.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModMenus.register(modEventBus);
+        ModRecipes.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
@@ -51,6 +54,7 @@ public class AetherforgedMod {
             event.accept(ModBlocks.AETHER_BLOCK);
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModBlocks.AETHER_FUELER);
+            event.accept(ModBlocks.AETHER_INFUSER);
             event.accept(ModBlocks.AETHER_CABLE);
             event.accept(ModBlocks.AETHER_CUBE_TIER_1);
             event.accept(ModBlocks.AETHER_CUBE_TIER_2);
@@ -89,6 +93,16 @@ public class AetherforgedMod {
         );
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.AETHER_INFUSER.get(),
+                (be, side) -> be.getEnergyStorage(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.AETHER_INFUSER.get(),
+                (be, side) -> be.getItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.AETHER_CABLE.get(),
                 (be, side) -> be.getEnergyStorage(side)
         );
@@ -104,6 +118,7 @@ public class AetherforgedMod {
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
             event.register(ModMenus.AETHER_FUELER.get(), AetherFuelerScreen::new);
+            event.register(ModMenus.AETHER_INFUSER.get(), AetherInfuserScreen::new);
             event.register(ModMenus.AETHER_CUBE.get(), AetherCubeScreen::new);
         }
     }
