@@ -1,0 +1,11 @@
+{
+  "type": "aetherforged:aether_infusing",
+  "vessel": "aetherforged:aether_cube_tier_1",
+  "catalyst": "aetherforged:aether_block",
+  "result": {
+    "id": "aetherforged:aether_cube_tier_2",
+    "count": 1
+  },
+  "energy": 20000,
+  "process_time": 100
+}
