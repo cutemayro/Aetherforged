@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="aetherforged"
-version="1.2.0"
+version="1.0.0"
 displayName="Aetherforged"
 logoFile="assets/aetherforged/icon.png"
 authors="cutemayro"
